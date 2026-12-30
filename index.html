@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>میوه‌بازار</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+ background:radial-gradient(130% 90% at 50% -10%,#a06bff 0%,#7c3aed 40%,#4c1d95 75%,#2e1065 100%);
+ color:#fff;display:flex;justify-content:center;
+ padding:max(10px,env(safe-area-inset-top)) 8px max(12px,env(safe-area-inset-bottom));
+ user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow-x:hidden}
+#app{width:100%;max-width:432px}
+.cabinet{position:relative;border-radius:22px;padding:12px 14px;
+ background:linear-gradient(160deg,#f9d976,#d4a017 28%,#f7d060 50%,#b8860b 78%,#f2cf5b);
+ box-shadow:0 12px 32px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.25)}
+.bulb{position:absolute;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle at 35% 35%,#fff8e1,#ffd54f 60%,#c79100);
+ box-shadow:0 0 6px 1px rgba(255,213,79,.85);animation:blink 1.15s infinite;z-index:3}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.18}}
+.inner{background:#2b0a40;border-radius:16px;padding:10px;box-shadow:inset 0 0 20px rgba(0,0,0,.65)}
+.topbar{display:flex;align-items:center;gap:10px;background:linear-gradient(#4a1010,#2d0606);
+ border:2.5px solid #e8b53a;border-radius:14px;padding:8px 10px;margin-bottom:10px}
+.trophy{font-size:19px;background:linear-gradient(#f7d774,#caa02f);border:1px solid #8a5b00;border-radius:8px;
+ width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.stat{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;white-space:nowrap}
+.stat .label{color:#f3d37b;font-size:13px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{position:relative;border:none;border-radius:14px;padding:12px 6px 9px;cursor:pointer;font-family:inherit;
+ display:flex;flex-direction:column;align-items:center;gap:7px;
+ background:linear-gradient(180deg,var(--c1),var(--c2));
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.25),0 3px 6px rgba(0,0,0,.35);
+ transition:transform .12s}
+.card:active{transform:scale(.95)}
+.fruit{font-size:36px;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+img.fruit{width:46px;height:46px;object-fit:contain}
+.mult{font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.stake{position:absolute;top:5px;inset-inline-start:5px;background:linear-gradient(#ffe082,#f0a500);color:#5a3c00;
+ font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;border:1px solid #a97a00;display:none}
+.card.staked .stake{display:block}
+.card.hl{outline:3px solid #ffe082;box-shadow:0 0 18px #ffd54f;transform:scale(1.05);z-index:2}
+.card.winner{outline:3px solid #ffe082;z-index:2;animation:winPulse .7s infinite alternate}
+@keyframes winPulse{from{box-shadow:0 0 10px #ffd54f}to{box-shadow:0 0 28px #ffd54f,0 0 44px #ffab00;transform:scale(1.06)}}
+.led{position:relative;border-radius:14px;min-height:118px;
+ background:radial-gradient(circle at 50% 28%,#5d1010,#370404 75%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ box-shadow:inset 0 0 16px rgba(0,0,0,.75)}
+.led .lbl{color:#ffd54f;font-weight:700;font-size:13px}
+.led .num{font-family:"Courier New",monospace;font-weight:900;font-size:46px;color:#ffe14d;
+ text-shadow:0 0 10px #ffb300,0 0 24px #ff8f00;line-height:1}
+.led.bl .num{animation:ledblink .45s infinite}
+@keyframes ledblink{0%,100%{opacity:1}50%{opacity:.12}}
+.repeat-wrap{display:flex;align-items:center;gap:8px;margin:10px 2px}
+.repeat{background:linear-gradient(#ffe14d,#f0a500);color:#4a2c00;border:1px solid #b07d00;border-radius:999px;
+ padding:9px 20px;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.repeat-bubble{background:#fff;color:#4a2c00;font-weight:900;font-size:12px;border-radius:999px;padding:3px 10px;
+ border:2px solid #f0a500;display:none}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{border:none;cursor:pointer;border-radius:12px;padding:10px 12px;font-weight:900;font-size:14px;color:#fff;font-family:inherit;
+ background:linear-gradient(#7ac96a,#2e7d32);box-shadow:0 4px 0 #1b4d1e,0 6px 10px rgba(0,0,0,.35);
+ display:flex;align-items:center;gap:5px;min-width:64px;justify-content:center}
+.chip.sel{background:linear-gradient(#ff9e4d,#e05a00);box-shadow:0 4px 0 #8a3000,0 6px 10px rgba(0,0,0,.35)}
+.chip:active{transform:translateY(2px)}
+.history{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.history::-webkit-scrollbar{display:none}
+.htile{position:relative;flex:0 0 44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(180deg,var(--c1),var(--c2));
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.4)}
+.htile .fruit{font-size:24px}
+.htile img.fruit{width:28px;height:28px}
+.htile .new{position:absolute;bottom:-5px;inset-inline-end:-5px;background:#e53935;color:#fff;font-size:8px;font-weight:900;
+ border-radius:999px;padding:1px 5px;border:1px solid #fff}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#confetti i{position:absolute;top:-14px;width:9px;height:9px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.6}}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+ background:rgba(22,4,38,.94);border:1px solid #f5c542;color:#ffe9b0;padding:10px 16px;border-radius:12px;font-weight:700;
+ font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#modal{position:fixed;inset:0;background:rgba(8,0,22,.72);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+#modal.open{display:flex}
+.mbox{background:linear-gradient(#3b1160,#2a0a3f);border:2px solid #f5c542;border-radius:18px;max-width:360px;width:100%;padding:18px}
+.mbox h2{font-size:16px;color:#ffe082;margin-bottom:10px;text-align:center}
+.mbox p{font-size:13px;line-height:2.1;color:#eadcff}
+.mrow{display:flex;gap:8px;margin-top:12px}
+.mbtn{flex:1;border:none;border-radius:10px;padding:11px;font-weight:800;cursor:pointer;font-size:13px;font-family:inherit}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="cabinet" id="cabinet">
+  <div class="inner">
+   <div class="topbar">
+    <button class="trophy" id="btnTrophy">🏆</button>
+    <div style="flex:1"></div>
+    <div class="stat"><span class="label">Profit</span>🪙<span id="profit">0</span></div>
+    <div class="stat"><span class="label">Balance</span>🪙<span id="balance">0</span></div>
+   </div>
+   <div class="board" id="board"></div>
+  </div>
+  <div class="repeat-wrap">
+   <button class="repeat" id="btnRepeat">Repeat</button>
+   <span class="repeat-bubble" id="repeatBubble"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="history" id="history"></div>
+ </div>
+</div>
+<div id="confetti"></div>
+<div id="toast"></div>
+<div id="modal"><div class="mbox">
+ <h2>🏆 قوانین میوه‌بازار</h2>
+ <p>• مبلغ شرط را از دکمه‌های پایین انتخاب کن.<br>• روی میوه‌ها ضربه بزن تا شرط ببندی (روی چند میوه هم می‌توانی).<br>• با پایان زمان، چرخش شروع می‌شود و یک میوه برنده انتخاب می‌شود.<br>• اگر روی میوه برنده شرط داشتی، مبلغت در ضریب آن میوه ضرب و به موجودی اضافه می‌شود.<br>• سکه‌ها کاملاً مجازی و برای سرگرمی هستند.</p>
+ <div class="mrow">
+  <button class="mbtn" id="btnSound" style="background:#4c1d95;color:#fff">🔊 صدا</button>
+  <button class="mbtn" id="btnReset" style="background:#7f1d1d;color:#fff">شروع مجدد</button>
+ </div>
+ <div class="mrow"><button class="mbtn" id="btnClose" style="background:linear-gradient(#f5c542,#d19a00);color:#4a2c00">بستن</button></div>
+</div></div>
+<script>
+/* ---------- تلگرام ---------- */
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#2e1065');tg.setBackgroundColor&&tg.setBackgroundColor('#2e1065')}catch(e){}}
+const hap=k=>{try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k)}catch(e){}};
+
+/* ---------- داده‌ها ---------- */
+const FRUITS=[
+ {id:'orange',name:'پرتقال',emoji:'🍊',mult:5, c1:'#5aa0e8',c2:'#2d62b8'},
+ {id:'kiwi',name:'کیوی',emoji:'🥝',mult:5, c1:'#8bc34a',c2:'#4f8f2f'},
+ {id:'tomato',name:'گوجه',emoji:'🍅',mult:5, c1:'#a678d1',c2:'#7746a8'},
+ {id:'avocado',name:'آووکادو',emoji:'🥑',mult:45,c1:'#7d82df',c2:'#4a4fb5'},
+ {id:'watermelon',name:'هندوانه',emoji:'🍉',mult:5, c1:'#66c266',c2:'#35903a'},
+ {id:'lemon',name:'لیمو',emoji:'🍋',mult:25,c1:'#e8b93a',c2:'#b07d10'},
+ {id:'dates',name:'خرما',emoji:'🌰',mult:15,c1:'#b07a68',c2:'#7d4e40'},
+ {id:'pomegranate',name:'انار',emoji:'🍎',mult:10,c1:'#d17a80',c2:'#a34b55'}
+];
+const IMG={orange:'assets/orange.png',kiwi:'assets/kiwi.png',tomato:'assets/tomato.png',avocado:'assets/avocado.png',
+ watermelon:'assets/watermelon.png',lemon:'assets/lemon.png',dates:'assets/date.png',pomegranate:'assets/pomegranate.png'};
+let USE_IMG=false; /* بعد از آپلود عکس‌ها در پوشه assets این را true کن */
+const BET_SECONDS=40, RESULT_SECONDS=5, START_BALANCE=10000;
+const CHIPS=[100,10000,100000,1000000,10000000];
+
+/* ---------- ابزارها ---------- */
+const $=s=>document.querySelector(s);
+const fmt=n=>n>=1e9?(n/1e9).toFixed(1).replace(/\.0$/,'')+'B':n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e4?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':(''+n);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const totalOf=b=>Object.values(b).reduce((a,x)=>a+x,0);
+const fruitOf=id=>FRUITS.find(f=>f.id===id);
+
+/* ---------- وضعیت ---------- */
+let S;
+try{S=JSON.parse(localStorage.getItem('mivehbazar_v1'))}catch(e){}
+if(!S||typeof S.balance!=='number')S={balance:START_BALANCE,profit:0,rounds:0,history:[],lastBets:{},sound:true};
+const save=()=>{try{localStorage.setItem('mivehbazar_v1',JSON.stringify(S))}catch(e){}};
+let phase='betting',betSecs=BET_SECONDS,bets={},selected=CHIPS[2],winnerId=null;
+let betTimer=null,drawTimer=null,resultTimer=null,drawRunning=false;
+
+/* ---------- صدا ---------- */
+let AC=null;
+function beep(f,d=0.08,type='square',v=0.05,t=0){
+ if(!S.sound)return;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+ if(AC.state==='suspended')AC.resume();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+ o.connect(g);g.connect(AC.destination);const s=AC.currentTime+t;
+ g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
+ o.start(s);o.stop(s+d)}catch(e){}
+}
+const sPlace=()=>{beep(440,.06);beep(660,.08,'square',.05,.06)};
+const sTick=()=>beep(560,.045,'square',.028);
+const sDraw=()=>beep(210,.3,'sawtooth',.035);
+const sWin=()=>[523,659,784,1046].forEach((f,i)=>beep(f,.13,'triangle',.06,i*.09));
+const sLose=()=>beep(170,.28,'sawtooth',.05);
+
+/* ---------- ساخت صفحه ---------- */
+const board=$('#board'),led=$('#led');
+function fruitEl(f){return USE_IMG?`<img class="fruit" src="${IMG[f.id]}" alt="${f.name}">`:`<span class="fruit">${f.emoji}</span>`}
+function makeCard(f){
+ const b=document.createElement('button');
+ b.className='card';b.dataset.id=f.id;
+ b.style.setProperty('--c1',f.c1);b.style.setProperty('--c2',f.c2);
+ b.innerHTML=`<span class="stake"></span>${fruitEl(f)}<span class="mult">${fa(f.mult)} Times</span>`;
+ b.onclick=()=>placeBet(f);board.appendChild(b);
+}
+FRUITS.slice(0,4).forEach(makeCard);
+const ledDiv=document.createElement('div');
+ledDiv.className='led';ledDiv.id='led';
+ledDiv.innerHTML='<div class="lbl">Drawing Time</div><div class="num" id="ledNum">'+betSecs+'</div>';
+board.appendChild(ledDiv);
+FRUITS.slice(4).forEach(makeCard);
+const cards=[...board.querySelectorAll('.card')],ledEl=$('#led');
+
+/* لامپ‌ها */
+function addBulb(parent,css,d){const s=document.createElement('span');s.className='bulb';
+ s.style.cssText+=css;s.style.animationDelay=d+'s';parent.appendChild(s)}
+[[6,8],[50,3],[94,8],[96,50],[94,92],[50,97],[6,92],[4,50]].forEach((p,i)=>addBulb(ledEl,`left:${p[0]}%;top:${p[1]}%`,i*.15));
+for(let i=0;i<9;i++){const t=(i/8*96+2)+'%';
+ addBulb($('#cabinet'),`left:5px;top:${t}`,i*.13);
+ addBulb($('#cabinet'),`left:calc(100% - 12px);top:${t}`,i*.13+.6)}
+
+/* دکمه‌های شرط */
+const chipsEl=$('#chips');
+CHIPS.forEach(v=>{
+ const b=document.createElement('button');
+ b.className='chip'+(v===selected?' sel':'');b.dataset.v=v;
+ b.innerHTML='🪙 '+fmt(v);
+ b.onclick=()=>{selected=v;[...chipsEl.children].forEach(c=>c.classList.toggle('sel',+c.dataset.v===v));beep(700,.05,'square',.04)};
+ chipsEl.appendChild(b);
+});
+
+/* ---------- رندر ---------- */
+function renderTop(){
+ if(S.balance<100){S.balance+=START_BALANCE;toast('🪙 کیف شارژ شد: '+fmt(START_BALANCE)+' سکه');save()}
+ $('#balance').textContent=fmt(S.balance);
+ $('#profit').textContent=(S.profit<0?'-':'')+fmt(Math.abs(S.profit));
+ $('#btnSound').textContent='🔊 صدا: '+(S.sound?'روشن':'خاموش');
+ const lt=totalOf(S.lastBets),bub=$('#repeatBubble');
+ bub.style.display=lt>0?'inline-block':'none';bub.textContent='🪙 '+fmt(lt);
+ $('#btnRepeat').style.opacity=lt>0?1:.55;
+}
+function renderStakes(){cards.forEach(c=>{const v=bets[c.dataset.id]||0;
+ c.classList.toggle('staked',v>0);c.querySelector('.stake').textContent=fmt(v)})}
+function renderHistory(){
+ const h=$('#history');h.innerHTML='';
+ const arr=[...S.history].reverse();
+ arr.forEach((id,idx)=>{
+  const f=fruitOf(id),t=document.createElement('div');t.className='htile';
+  t.style.setProperty('--c1',f.c1);t.style.setProperty('--c2',f.c2);
+  t.innerHTML=fruitEl(f)+(idx===arr.length-1?'<span class="new">New</span>':'');
+  h.appendChild(t);
+ });
+ h.scrollLeft=h.scrollWidth;
+}
+function renderAll(){renderTop();renderStakes();renderHistory()}
+
+/* ---------- منطق بازی ---------- */
+function placeBet(f){
+ if(phase!=='betting'){toast('زمان این دور تمام شد؛ منتظر دور بعد بمان');return}
+ if(S.balance<selected){toast('موجودی کافی نیست؛ مبلغ کمتری انتخاب کن');sLose();return}
+ S.balance-=selected;bets[f.id]=(bets[f.id]||0)+selected;
+ save();sPlace();hap('light');renderTop();renderStakes();
+}
+$('#btnRepeat').onclick=()=>{
+ if(phase!=='betting')return;
+ const last=S.lastBets,total=totalOf(last);
+ if(total<=0){toast('شرط قبلی برای تکرار وجود ندارد');return}
+ if(S.balance<total){toast('موجودی برای تکرار کافی نیست');sLose();return}
+ for(const k in last)bets[k]=(bets[k]||0)+last[k];
+ S.balance-=total;save();sPlace();hap('light');
+ toast('شرط قبلی تکرار شد: 🪙'+fmt(total));renderTop();renderStakes();
+};
+function startBetting(){
+ clearInterval(betTimer);
+ betTimer=setInterval(()=>{
+  betSecs--;$('#ledNum').textContent=Math.max(0,betSecs);
+  if(betSecs<=5&&betSecs>0)beep(880,.05,'square',.03);
+  if(betSecs<=0){clearInterval(betTimer);startDraw()}
+ },1000);
+}
+function pickWeighted(){ /* شانس هر میوه متناسب با معکوس ضریبش */
+ const w=FRUITS.map(f=>1/f.mult),sum=w.reduce((a,b)=>a+b,0);
+ let r=Math.random()*sum;
+ for(let i=0;i<FRUITS.length;i++){r-=w[i];if(r<=0)return FRUITS[i].id}
+ return FRUITS[FRUITS.length-1].id;
+}
+function startDraw(){
+ if(drawRunning)return;drawRunning=true;
+ phase='drawing';winnerId=pickWeighted();
+ ledEl.classList.add('bl');$('#ledNum').textContent='00';sDraw();
+ let step=0;
+ const cycle=()=>{
+  const f=FRUITS[step%FRUITS.length];
+  cards.forEach(c=>c.classList.toggle('hl',c.dataset.id===f.id));
+  if(step%2===0)sTick();step++;
+  if(step<19)drawTimer=setTimeout(cycle,60+step*9);
+  else{
+   cards.forEach(c=>c.classList.toggle('hl',c.dataset.id===winnerId));
+   drawTimer=setTimeout(()=>settle(winnerId),900);
+  }
+ };
+ cycle();
+}
+function settle(id){
+ drawRunning=false;ledEl.classList.remove('bl');
+ const f=fruitOf(id),stake=bets[id]||0,total=totalOf(bets);
+ const payout=stake*f.mult,net=payout-total;
+ S.balance+=payout;S.profit+=net;
+ if(total>0)S.lastBets={...bets};
+ S.history=[id,...S.history].slice(0,12);
+ save();bets={};phase='result';
+ cards.forEach(c=>{c.classList.remove('hl');c.classList.toggle('winner',c.dataset.id===id)});
+ if(payout>0){sWin();hap('medium');confetti();toast('🎉 '+f.name+' ×'+f.mult+' — برد '+fmt(payout)+' سکه!')}
+ else if(total>0){sLose();hap('heavy');toast(f.name+' برنده شد؛ دور بعد شانس با توست')}
+ renderAll();
+ resultTimer=setTimeout(nextRound,RESULT_SECONDS*1000);
+}
+function nextRound(){
+ cards.forEach(c=>c.classList.remove('winner'));
+ phase='betting';betSecs=BET_SECONDS;$('#ledNum').textContent=betSecs;
+ renderAll();startBetting();
+}
+
+/* ---------- افکت‌ها ---------- */
+let toastT=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');
+ clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function confetti(){
+ const box=$('#confetti'),cols=['#ffd54f','#ff7043','#4fc3f7','#81c784','#f06292','#ba68c8'];
+ for(let i=0;i<26;i++){
+  const p=document.createElement('i');
+  p.style.left=Math.random()*100+'vw';p.style.background=cols[i%cols.length];
+  p.style.animationDuration=(1.1+Math.random()*.9)+'s';
+  p.style.animationDelay=(Math.random()*.25)+'s';
+  box.appendChild(p);setTimeout(()=>p.remove(),2400);
+ }
+}
+
+/* ---------- مودال ---------- */
+$('#btnTrophy').onclick=()=>{$('#modal').classList.add('open');beep(600,.06)};
+$('#btnClose').onclick=()=>$('#modal').classList.remove('open');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
+$('#btnSound').onclick=()=>{S.sound=!S.sound;save();renderTop();if(S.sound)beep(700,.07)};
+$('#btnReset').onclick=()=>{
+ clearTimeout(drawTimer);clearInterval(betTimer);clearTimeout(resultTimer);
+ drawRunning=false;localStorage.removeItem('mivehbazar_v1');
+ S={balance:START_BALANCE,profit:0,rounds:0,history:[],lastBets:{},sound:true};
+ bets={};phase='betting';betSecs=BET_SECONDS;
+ ledEl.classList.remove('bl');$('#ledNum').textContent=betSecs;
+ cards.forEach(c=>c.classList.remove('hl','winner'));
+ $('#modal').classList.remove('open');renderAll();startBetting();toast('بازی از نو شروع شد');
+};
+
+/* ---------- شروع ---------- */
+renderAll();startBetting();
+</script>
+</body>
+</html>
