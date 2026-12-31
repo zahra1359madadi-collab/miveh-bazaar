@@ -9,68 +9,68 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
- background:radial-gradient(130% 90% at 50% -10%,#a06bff 0%,#7c3aed 40%,#4c1d95 75%,#2e1065 100%);
+ background:radial-gradient(120% 100% at 50% 0%,#9a4dff 0%,#7a2be0 35%,#5a17b3 70%,#3d0c86 100%);
  color:#fff;display:flex;justify-content:center;
  padding:max(10px,env(safe-area-inset-top)) 8px max(12px,env(safe-area-inset-bottom));
  user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow-x:hidden}
-#app{width:100%;max-width:432px}
-.cabinet{position:relative;border-radius:22px;padding:12px 14px;
- background:linear-gradient(160deg,#f9d976,#d4a017 28%,#f7d060 50%,#b8860b 78%,#f2cf5b);
- box-shadow:0 12px 32px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.25)}
-.bulb{position:absolute;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);
+#app{width:100%;max-width:440px}
+.cabinet{position:relative;border-radius:26px;padding:14px 16px;
+ background:linear-gradient(160deg,#ffe08a,#f0b429 25%,#f7d060 50%,#d99a1b 75%,#ffd970);
+ box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.3)}
+.bulb{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);
  background:radial-gradient(circle at 35% 35%,#fff8e1,#ffd54f 60%,#c79100);
- box-shadow:0 0 6px 1px rgba(255,213,79,.85);animation:blink 1.15s infinite;z-index:3}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.18}}
-.inner{background:#2b0a40;border-radius:16px;padding:10px;box-shadow:inset 0 0 20px rgba(0,0,0,.65)}
-.topbar{display:flex;align-items:center;gap:10px;background:linear-gradient(#4a1010,#2d0606);
- border:2.5px solid #e8b53a;border-radius:14px;padding:8px 10px;margin-bottom:10px}
-.trophy{font-size:19px;background:linear-gradient(#f7d774,#caa02f);border:1px solid #8a5b00;border-radius:8px;
- width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+ box-shadow:0 0 7px 1px rgba(255,213,79,.9);animation:blink 1.15s infinite;z-index:3}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.inner{background:linear-gradient(#4a1266,#3a0d52);border-radius:18px;padding:10px;box-shadow:inset 0 0 22px rgba(0,0,0,.6)}
+.topbar{display:flex;align-items:center;gap:10px;background:linear-gradient(#5a1212,#2d0505);
+ border:3px solid #eec24f;border-radius:16px;padding:9px 12px;margin-bottom:11px}
+.trophy{font-size:20px;background:linear-gradient(#f7d774,#caa02f);border:1px solid #8a5b00;border-radius:9px;
+ width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .stat{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;white-space:nowrap}
-.stat .label{color:#f3d37b;font-size:13px}
+.stat .label{color:#ffd97a;font-size:13.5px}
 .board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{position:relative;border:none;border-radius:14px;padding:12px 6px 9px;cursor:pointer;font-family:inherit;
- display:flex;flex-direction:column;align-items:center;gap:7px;
+.card{position:relative;border:none;border-radius:16px;padding:16px 6px 11px;cursor:pointer;font-family:inherit;
+ display:flex;flex-direction:column;align-items:center;gap:8px;
  background:linear-gradient(180deg,var(--c1),var(--c2));
- box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.25),0 3px 6px rgba(0,0,0,.35);
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.25),0 3px 6px rgba(0,0,0,.35);
  transition:transform .12s}
-.card:active{transform:scale(.95)}
-.fruit{font-size:36px;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
-img.fruit{width:46px;height:46px;object-fit:contain}
-.mult{font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
-.stake{position:absolute;top:5px;inset-inline-start:5px;background:linear-gradient(#ffe082,#f0a500);color:#5a3c00;
+.card:active{transform:scale(.94)}
+.fruit{font-size:44px;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+img.fruit{width:56px;height:56px;object-fit:contain}
+.mult{font-weight:800;font-size:14px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.stake{position:absolute;top:6px;inset-inline-start:6px;background:linear-gradient(#ffe082,#f0a500);color:#5a3c00;
  font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;border:1px solid #a97a00;display:none}
 .card.staked .stake{display:block}
 .card.hl{outline:3px solid #ffe082;box-shadow:0 0 18px #ffd54f;transform:scale(1.05);z-index:2}
 .card.winner{outline:3px solid #ffe082;z-index:2;animation:winPulse .7s infinite alternate}
 @keyframes winPulse{from{box-shadow:0 0 10px #ffd54f}to{box-shadow:0 0 28px #ffd54f,0 0 44px #ffab00;transform:scale(1.06)}}
-.led{position:relative;border-radius:14px;min-height:118px;
- background:radial-gradient(circle at 50% 28%,#5d1010,#370404 75%);
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
- box-shadow:inset 0 0 16px rgba(0,0,0,.75)}
-.led .lbl{color:#ffd54f;font-weight:700;font-size:13px}
-.led .num{font-family:"Courier New",monospace;font-weight:900;font-size:46px;color:#ffe14d;
- text-shadow:0 0 10px #ffb300,0 0 24px #ff8f00;line-height:1}
+.led{position:relative;border-radius:16px;min-height:136px;
+ background:radial-gradient(circle at 50% 30%,#6b0f0f,#360303 78%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ box-shadow:inset 0 0 18px rgba(0,0,0,.75)}
+.led .lbl{color:#ffe9c9;font-weight:700;font-size:15px}
+.led .num{font-family:"Courier New",monospace;font-weight:900;font-size:56px;color:#ffe14d;
+ text-shadow:0 0 12px #ffb300,0 0 26px #ff8f00;line-height:1}
 .led.bl .num{animation:ledblink .45s infinite}
 @keyframes ledblink{0%,100%{opacity:1}50%{opacity:.12}}
-.repeat-wrap{display:flex;align-items:center;gap:8px;margin:10px 2px}
+.repeat-wrap{display:flex;align-items:center;gap:8px;margin:12px 4px}
 .repeat{background:linear-gradient(#ffe14d,#f0a500);color:#4a2c00;border:1px solid #b07d00;border-radius:999px;
- padding:9px 20px;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+ padding:10px 24px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;box-shadow:0 3px 6px rgba(0,0,0,.35)}
 .repeat-bubble{background:#fff;color:#4a2c00;font-weight:900;font-size:12px;border-radius:999px;padding:3px 10px;
  border:2px solid #f0a500;display:none}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.chip{border:none;cursor:pointer;border-radius:12px;padding:10px 12px;font-weight:900;font-size:14px;color:#fff;font-family:inherit;
+.chips{display:flex;gap:6px}
+.chip{flex:1;min-width:0;border:none;cursor:pointer;border-radius:12px;padding:11px 2px;font-weight:900;font-size:12.5px;color:#fff;font-family:inherit;
  background:linear-gradient(#7ac96a,#2e7d32);box-shadow:0 4px 0 #1b4d1e,0 6px 10px rgba(0,0,0,.35);
- display:flex;align-items:center;gap:5px;min-width:64px;justify-content:center}
+ display:flex;align-items:center;justify-content:center;gap:3px}
 .chip.sel{background:linear-gradient(#ff9e4d,#e05a00);box-shadow:0 4px 0 #8a3000,0 6px 10px rgba(0,0,0,.35)}
 .chip:active{transform:translateY(2px)}
-.history{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.history{display:flex;gap:6px;overflow-x:auto;padding:13px 2px 4px;scrollbar-width:none}
 .history::-webkit-scrollbar{display:none}
-.htile{position:relative;flex:0 0 44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+.htile{position:relative;flex:0 0 46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;
  background:linear-gradient(180deg,var(--c1),var(--c2));
  box-shadow:inset 0 1px 2px rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.4)}
-.htile .fruit{font-size:24px}
-.htile img.fruit{width:28px;height:28px}
+.htile .fruit{font-size:26px}
+.htile img.fruit{width:30px;height:30px}
 .htile .new{position:absolute;bottom:-5px;inset-inline-end:-5px;background:#e53935;color:#fff;font-size:8px;font-weight:900;
  border-radius:999px;padding:1px 5px;border:1px solid #fff}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
@@ -96,8 +96,8 @@ img.fruit{width:46px;height:46px;object-fit:contain}
    <div class="topbar">
     <button class="trophy" id="btnTrophy">🏆</button>
     <div style="flex:1"></div>
-    <div class="stat"><span class="label">Profit</span>🪙<span id="profit">0</span></div>
-    <div class="stat"><span class="label">Balance</span>🪙<span id="balance">0</span></div>
+    <div class="stat"><span id="profit">0</span> 🪙 <span class="label">Profit</span></div>
+    <div class="stat"><span id="balance">0</span> 🪙 <span class="label">Balance</span></div>
    </div>
    <div class="board" id="board"></div>
   </div>
@@ -123,7 +123,7 @@ img.fruit{width:46px;height:46px;object-fit:contain}
 <script>
 /* ---------- تلگرام ---------- */
 const tg=window.Telegram&&window.Telegram.WebApp;
-if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#2e1065');tg.setBackgroundColor&&tg.setBackgroundColor('#2e1065')}catch(e){}}
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#3d0c86');tg.setBackgroundColor&&tg.setBackgroundColor('#3d0c86')}catch(e){}}
 const hap=k=>{try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k)}catch(e){}};
 
 /* ---------- داده‌ها ---------- */
@@ -137,11 +137,11 @@ const FRUITS=[
  {id:'dates',name:'خرما',emoji:'🌰',mult:15,c1:'#b07a68',c2:'#7d4e40'},
  {id:'pomegranate',name:'انار',emoji:'🍎',mult:10,c1:'#d17a80',c2:'#a34b55'}
 ];
-const IMG={orange:'assets/orange.png',kiwi:'assets/kiwi.png',tomato:'assets/tomato.png',avocado:'assets/avocado.png',
- watermelon:'assets/watermelon.png',lemon:'assets/lemon.png',dates:'assets/date.png',pomegranate:'assets/pomegranate.png'};
-let USE_IMG=false; /* بعد از آپلود عکس‌ها در پوشه assets این را true کن */
+/* عکس‌ها در ریشهٔ پروژه — با آپلود عکس‌ها، خودکار جای ایموجی می‌نشینند */
+const IMG={orange:'orange.png',kiwi:'kiwi.png',tomato:'tomato.png',avocado:'avocado.png',
+ watermelon:'watermelon.png',lemon:'lemon.png',dates:'dates.png',pomegranate:'pomegranate.png'};
 const BET_SECONDS=40, RESULT_SECONDS=5, START_BALANCE=10000;
-const CHIPS=[100,10000,100000,1000000,10000000];
+const CHIPS=[10000000,1000000,100000,10000,100];
 
 /* ---------- ابزارها ---------- */
 const $=s=>document.querySelector(s);
@@ -155,7 +155,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem('mivehbazar_v1'))}catch(e){}
 if(!S||typeof S.balance!=='number')S={balance:START_BALANCE,profit:0,rounds:0,history:[],lastBets:{},sound:true};
 const save=()=>{try{localStorage.setItem('mivehbazar_v1',JSON.stringify(S))}catch(e){}};
-let phase='betting',betSecs=BET_SECONDS,bets={},selected=CHIPS[2],winnerId=null;
+let phase='betting',betSecs=BET_SECONDS,bets={},selected=100000,winnerId=null;
 let betTimer=null,drawTimer=null,resultTimer=null,drawRunning=false;
 
 /* ---------- صدا ---------- */
@@ -176,13 +176,17 @@ const sWin=()=>[523,659,784,1046].forEach((f,i)=>beep(f,.13,'triangle',.06,i*.09
 const sLose=()=>beep(170,.28,'sawtooth',.05);
 
 /* ---------- ساخت صفحه ---------- */
-const board=$('#board'),led=$('#led');
-function fruitEl(f){return USE_IMG?`<img class="fruit" src="${IMG[f.id]}" alt="${f.name}">`:`<span class="fruit">${f.emoji}</span>`}
+const board=$('#board');
+function attachImgFallback(root,f){
+ const im=root.querySelector('img.fruit');
+ if(im)im.onerror=()=>{const s=document.createElement('span');s.className='fruit';s.textContent=f.emoji;im.replaceWith(s)};
+}
 function makeCard(f){
  const b=document.createElement('button');
  b.className='card';b.dataset.id=f.id;
  b.style.setProperty('--c1',f.c1);b.style.setProperty('--c2',f.c2);
- b.innerHTML=`<span class="stake"></span>${fruitEl(f)}<span class="mult">${fa(f.mult)} Times</span>`;
+ b.innerHTML=`<span class="stake"></span><img class="fruit" src="${IMG[f.id]}" alt="${f.name}"><span class="mult">${fa(f.mult)} Times</span>`;
+ attachImgFallback(b,f);
  b.onclick=()=>placeBet(f);board.appendChild(b);
 }
 FRUITS.slice(0,4).forEach(makeCard);
@@ -198,10 +202,10 @@ function addBulb(parent,css,d){const s=document.createElement('span');s.classNam
  s.style.cssText+=css;s.style.animationDelay=d+'s';parent.appendChild(s)}
 [[6,8],[50,3],[94,8],[96,50],[94,92],[50,97],[6,92],[4,50]].forEach((p,i)=>addBulb(ledEl,`left:${p[0]}%;top:${p[1]}%`,i*.15));
 for(let i=0;i<9;i++){const t=(i/8*96+2)+'%';
- addBulb($('#cabinet'),`left:5px;top:${t}`,i*.13);
- addBulb($('#cabinet'),`left:calc(100% - 12px);top:${t}`,i*.13+.6)}
+ addBulb($('#cabinet'),`left:6px;top:${t}`,i*.13);
+ addBulb($('#cabinet'),`left:calc(100% - 14px);top:${t}`,i*.13+.6)}
 
-/* دکمه‌های شرط */
+/* دکمه‌های شرط — مثل اصلی: 10M 1M 100K 10K 100 در یک ردیف */
 const chipsEl=$('#chips');
 CHIPS.forEach(v=>{
  const b=document.createElement('button');
@@ -229,7 +233,8 @@ function renderHistory(){
  arr.forEach((id,idx)=>{
   const f=fruitOf(id),t=document.createElement('div');t.className='htile';
   t.style.setProperty('--c1',f.c1);t.style.setProperty('--c2',f.c2);
-  t.innerHTML=fruitEl(f)+(idx===arr.length-1?'<span class="new">New</span>':'');
+  t.innerHTML=`<img class="fruit" src="${IMG[f.id]}" alt="${f.name}">`+(idx===arr.length-1?'<span class="new">New</span>':'');
+  attachImgFallback(t,f);
   h.appendChild(t);
  });
  h.scrollLeft=h.scrollWidth;
@@ -260,7 +265,7 @@ function startBetting(){
   if(betSecs<=0){clearInterval(betTimer);startDraw()}
  },1000);
 }
-function pickWeighted(){ /* شانس هر میوه متناسب با معکوس ضریبش */
+function pickWeighted(){
  const w=FRUITS.map(f=>1/f.mult),sum=w.reduce((a,b)=>a+b,0);
  let r=Math.random()*sum;
  for(let i=0;i<FRUITS.length;i++){r-=w[i];if(r<=0)return FRUITS[i].id}
